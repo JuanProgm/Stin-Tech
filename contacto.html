@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador y Contacto - STIN TECH</title>
+    <!-- Favicon con el logo del proyecto -->
+    <link rel="icon" type="image/jpeg" href="imagenes/logo.jpg">
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="Css/normalize.css">
+    <link rel="stylesheet" href="Css/style.css">
+    <!-- Fuente de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Barra de navegacion -->
+    <header class="barra-superior">
+        <div class="contenedor navegacion">
+            <a href="index.html" class="logo">
+                <img src="imagenes/logo.jpg" alt="Logo de STIN TECH" class="logo-img">
+                STIN <span>TECH</span>
+            </a>
+            <nav class="menu">
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="contacto.html" class="activo">Contacto y Cotizador</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner de presentacion de la pagina -->
+    <section class="hero-interior">
+        <div class="contenedor">
+            <h1>Cotizador y Contacto</h1>
+            <p>Calcula una estimación aproximada para tu proyecto y envíanos tus datos para coordinar una propuesta técnica.</p>
+        </div>
+    </section>
+
+    <!-- Contenido principal: Formulario estructurado al estilo de clase DAW -->
+    <main class="contenedor seccion-contacto">
+        
+        <form class="formulario" id="formulario-contacto">
+
+            <!-- Bloque 1: Cotizador de Servicios -->
+            <fieldset>
+                <legend>Cotiza tu Servicio</legend>
+                
+                <div class="contenedor-campos">
+                    
+                    <div class="campo">
+                        <label for="servicio">Servicio Tecnológico</label>
+                        <select id="servicio" class="input-text">
+                            <option value="desarrollo">Desarrollo de Software Web</option>
+                            <option value="cloud">Arquitectura Cloud (AWS / Azure)</option>
+                            <option value="automatizacion">Automatización de Procesos</option>
+                            <option value="ciberseguridad">Auditoría de Ciberseguridad</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="tipo-empresa">Tamaño de la Empresa</label>
+                        <select id="tipo-empresa" class="input-text">
+                            <option value="pequena">Pequeña Empresa / Startup</option>
+                            <option value="mediana">Empresa Mediana</option>
+                            <option value="grande">Empresa Grande / Corporativa</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Recuadro de estimacion en vivo dentro del formulario -->
+                <div class="caja-estimacion">
+                    <p>Inversión estimada: <span id="precio-estimado">$1,200 USD</span></p>
+                    <p class="tiempo-estimado">Tiempo de entrega aproximado: <span id="tiempo-estimado">3 a 4 semanas</span></p>
+                </div>
+            </fieldset>
+
+            <!-- Bloque 2: Datos de Contacto (Estructura de DAW) -->
+            <fieldset>
+                <legend>Tus Datos de Contacto</legend>
+
+                <div class="contenedor-campos">
+                    
+                    <div class="campo">
+                        <label for="nombre">Nombre</label>
+                        <input id="nombre" class="input-text" type="text" placeholder="Escribe tu nombre" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo Electrónico</label>
+                        <input id="correo" class="input-text" type="email" placeholder="Escribe tu correo" required>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="telefono">Teléfono</label>
+                        <input id="telefono" class="input-text" type="tel" placeholder="Escribe tu teléfono" required>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="mensaje">Mensaje o Requerimientos</label>
+                        <textarea id="mensaje" class="input-text" placeholder="Describe brevemente lo que necesitas para tu proyecto..."></textarea>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <!-- Boton de enviar alineado al estilo DAW -->
+            <div class="enviar">
+                <input class="boton" type="submit" value="Enviar Solicitud">
+            </div>
+
+            <!-- Aviso de exito tras enviar -->
+            <div id="mensaje-exito" class="mensaje-exito" style="display: none;">
+                ✔ ¡Gracias por contactarnos! Tu solicitud de cotización ha sido registrada correctamente.
+            </div>
+
+        </form>
+
+    </main>
+
+    <!-- Pie de pagina -->
+    <footer>
+        <div class="contenedor">
+            <img src="imagenes/logo.jpg" alt="STIN TECH Logo" class="footer-logo">
+            <p>Todos los derechos reservados &copy; 2026 STIN TECH · Proyecto Académico de Ingeniería en Software</p>
+        </div>
+    </footer>
+
+    <!-- Script del cotizador sencillo (JavaScript basico) -->
+    <script src="js/cotizador.js"></script>
+</body>
+</html>

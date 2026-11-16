@@ -43,9 +43,71 @@
     <!-- Contenido principal -->
     <main class="contenedor">
 
-        <!-- Seccion de Metricas Clave -->
+        <!-- 1. Seccion de Servicios Principales (Resumida y directa para la Home) -->
+        <section id="servicios" class="seccion-servicios">
+            <h2>Nuestras Áreas de Especialidad</h2>
+            <p class="subtitulo-seccion">Soluciones tecnológicas modulares diseñadas para la estabilidad y crecimiento de tu negocio.</p>
+            
+            <div class="rejilla-servicios-resumida">
+                
+                <!-- 1. Desarrollo -->
+                <div class="servicio-item">
+                    <div class="servicio-icono">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </div>
+                    <h3>Desarrollo Web</h3>
+                    <p>Aplicaciones web ligeras, modulares y responsivas construidas con HTML5, CSS y JavaScript.</p>
+                </div>
+
+                <!-- 2. Cloud -->
+                <div class="servicio-item">
+                    <div class="servicio-icono">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                        </svg>
+                    </div>
+                    <h3>Arquitectura Cloud</h3>
+                    <p>Despliegue y optimización en AWS y Azure con balanceo de carga y alta disponibilidad.</p>
+                </div>
+
+                <!-- 3. Automatización -->
+                <div class="servicio-item">
+                    <div class="servicio-icono">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10"/>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                        </svg>
+                    </div>
+                    <h3>Automatización</h3>
+                    <p>Integración de scripts y webhooks para sincronizar datos y agilizar procesos rutinarios.</p>
+                </div>
+
+                <!-- 4. Ciberseguridad -->
+                <div class="servicio-item">
+                    <div class="servicio-icono">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <h3>Ciberseguridad</h3>
+                    <p>Auditorías preventivas, certificados SSL/TLS y buenas prácticas de protección OWASP.</p>
+                </div>
+
+            </div>
+
+            <!-- Llamado a la accion unificado hacia servicios.html -->
+            <div class="servicios-cta">
+                <a href="servicios.html" class="boton">Ver Portafolio Técnico Completo</a>
+            </div>
+        </section>
+
+        <!-- 2. Seccion de Metricas y Estandares (Ubicadas como respaldo despues de los servicios) -->
         <section class="seccion-metricas">
-            <h2>Métricas Clave de Desempeño</h2>
+            <h2>Estándares de Rendimiento y Calidad</h2>
             <div class="rejilla-metricas">
                 <div class="caja-metrica">
                     <span class="cifra">99.9%</span>
@@ -67,31 +129,7 @@
             </div>
         </section>
 
-        <!-- Seccion de Servicios Principales -->
-        <section id="servicios" class="seccion-servicios">
-            <h2>Nuestras Áreas de Especialidad</h2>
-            <div class="rejilla-servicios">
-                <article class="tarjeta-servicio">
-                    <h3>Desarrollo de Software a Medida</h3>
-                    <p>Construcción de aplicaciones web interactivas y escalables con tecnologías limpias del lado del cliente, asegurando velocidad y bajo consumo de recursos.</p>
-                    <a href="servicios.html" class="enlace-servicio">Ver especificaciones &rarr;</a>
-                </article>
-
-                <article class="tarjeta-servicio">
-                    <h3>Arquitectura Cloud (AWS / Azure)</h3>
-                    <p>Planificación y despliegue de infraestructura en la nube con balanceo de carga, alta disponibilidad y control eficiente de costos mensuales.</p>
-                    <a href="servicios.html" class="enlace-servicio">Ver especificaciones &rarr;</a>
-                </article>
-
-                <article class="tarjeta-servicio">
-                    <h3>Auditoría de Ciberseguridad</h3>
-                    <p>Detección de vulnerabilidades en sistemas empresariales, análisis de riesgos y planes de mitigación para resguardar la continuidad del negocio.</p>
-                    <a href="servicios.html" class="enlace-servicio">Ver especificaciones &rarr;</a>
-                </article>
-            </div>
-        </section>
-
-        <!-- Banner de Contacto / Cotizador -->
+        <!-- 3. Banner de Contacto / Cotizador -->
         <section class="banner-contacto">
             <h2>¿Listo para modernizar los sistemas de tu empresa?</h2>
             <p>Utiliza nuestro cotizador interactivo para estimar costos de desarrollo e infraestructura según las necesidades de tu proyecto.</p>
