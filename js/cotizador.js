@@ -1,63 +1,122 @@
-/**
- * STIN TECH - Cotizador Sencillo y Formulario de Contacto
- * Lógica básica en JavaScript (Nivel DAW / Principiante)
- */
+document.addEventListener("DOMContentLoaded", function () {
+    // Tarifas base y tiempos estimados por servicio
+    const precios = {
+        desarrollo: 1200,
+        cloud: 900,
+        automatizacion: 600,
+        ciberseguridad: 800
+    };
 
-// 1. Variables con precios base y tiempos por servicio
-var precios = {
-    desarrollo: 1200,
-    cloud: 900,
-    automatizacion: 600,
-    ciberseguridad: 800
-};
+    const tiempos = {
+        desarrollo: "3 a 4 semanas",
+        cloud: "2 a 3 semanas",
+        automatizacion: "1 a 2 semanas",
+        ciberseguridad: "2 semanas"
+    };
 
-var tiempos = {
-    desarrollo: "3 a 4 semanas",
-    cloud: "2 a 3 semanas",
-    automatizacion: "1 a 2 semanas",
-    ciberseguridad: "2 semanas"
-};
+    const multiplicadores = {
+        pequena: 1.0,
+        mediana: 1.3,
+        grande: 1.6
+    };
 
-// Multiplicador según el tamaño de la empresa
-var multiplicadores = {
-    pequena: 1.0,
-    mediana: 1.3,
-    grande: 1.6
-};
+    // Estado del formulario
+    const datos = {
+        nombre: "",
+        correo: "",
+        telefono: "",
+        mensaje: ""
+    };
 
-// 2. Referencias a los elementos del formulario
-var selectServicio = document.getElementById('servicio');
-var selectEmpresa = document.getElementById('tipo-empresa');
-var spanPrecio = document.getElementById('precio-estimado');
-var spanTiempo = document.getElementById('tiempo-estimado');
-var formContacto = document.getElementById('formulario-contacto');
-var avisoExito = document.getElementById('mensaje-exito');
+    // Elementos del DOM
+    const selectServicio = document.querySelector("#servicio");
+    const selectEmpresa = document.querySelector("#tipo-empresa");
+    const spanPrecio = document.querySelector("#precio-estimado");
+    const spanTiempo = document.querySelector("#tiempo-estimado");
+    const formContacto = document.querySelector("#formulario-contacto");
 
-// 3. Función para calcular el estimado en pantalla
-function actualizarCotizacion() {
-    var servicioElegido = selectServicio.value;
-    var tamanoElegido = selectEmpresa.value;
+    const inputNombre = document.querySelector("#nombre");
+    const inputCorreo = document.querySelector("#correo");
+    const inputTelefono = document.querySelector("#telefono");
+    const inputMensaje = document.querySelector("#mensaje");
 
-    var precioBase = precios[servicioElegido];
-    var factor = multiplicadores[tamanoElegido];
-    var totalEstimado = Math.round(precioBase * factor);
+    function leerTexto(e) {
+        datos[e.target.id] = e.target.value;
+    }
 
-    // Actualizar el texto en el HTML
-    spanPrecio.textContent = "$" + totalEstimado.toLocaleString() + " USD";
-    spanTiempo.textContent = tiempos[servicioElegido];
-}
+    inputNombre.addEventListener("input", leerTexto);
+    inputCorreo.addEventListener("input", leerTexto);
+    inputTelefono.addEventListener("input", leerTexto);
+    inputMensaje.addEventListener("input", leerTexto);
 
-// 4. Asignar eventos 'change' a los selectores
-selectServicio.addEventListener('change', actualizarCotizacion);
-selectEmpresa.addEventListener('change', actualizarCotizacion);
+    function actualizarCotizacion() {
+        const servicioElegido = selectServicio.value;
+        const tamanoElegido = selectEmpresa.value;
 
-// 5. Manejar el envío del formulario sin recargar la página
-formContacto.addEventListener('submit', function (evento) {
-    evento.preventDefault();
-    avisoExito.style.display = 'block';
-    formContacto.reset();
+        const precioBase = precios[servicioElegido];
+        const factor = multiplicadores[tamanoElegido];
+        const totalEstimado = Math.round(precioBase * factor);
+
+        spanPrecio.textContent = "$" + totalEstimado.toLocaleString() + " USD";
+        spanTiempo.textContent = tiempos[servicioElegido];
+    }
+
+    selectServicio.addEventListener("change", actualizarCotizacion);
+    selectEmpresa.addEventListener("change", actualizarCotizacion);
+
+    // Crear alerta en el DOM y quitarla despues de 5 segundos
+    function mostrarAlerta(mensaje, esError) {
+        const alertaPrevia = formContacto.querySelector(".alerta");
+        if (alertaPrevia) {
+            alertaPrevia.remove();
+        }
+
+        const alerta = document.createElement("P");
+        alerta.textContent = mensaje;
+        alerta.classList.add("alerta");
+
+        if (esError) {
+            alerta.classList.add("mensaje-error");
+        } else {
+            alerta.classList.add("mensaje-exito");
+        }
+
+        formContacto.appendChild(alerta);
+
+        setTimeout(function () {
+            alerta.remove();
+        }, 5000);
+    }
+
+    // Validar campos y procesar envio
+    formContacto.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+
+        const nombre = datos.nombre.trim();
+        const correo = datos.correo.trim();
+        const telefono = datos.telefono.trim();
+        const mensaje = datos.mensaje.trim();
+
+        if (nombre === "" || correo === "" || telefono === "" || mensaje === "") {
+            mostrarAlerta("Todos los campos son obligatorios para enviar tu solicitud.", true);
+            return;
+        }
+
+        const textoServicio = selectServicio.options[selectServicio.selectedIndex].textContent;
+        const precioActual = spanPrecio.textContent;
+
+        mostrarAlerta(
+            "¡Gracias, " + nombre + "! Tu solicitud para \"" + textoServicio + "\" (" + precioActual + ") fue registrada correctamente.",
+            false
+        );
+
+        formContacto.reset();
+        datos.nombre = "";
+        datos.correo = "";
+        datos.telefono = "";
+        datos.mensaje = "";
+        actualizarCotizacion();
+    });
+
     actualizarCotizacion();
 });
-
-// Ejecutar el cálculo inicial
-actualizarCotizacion();

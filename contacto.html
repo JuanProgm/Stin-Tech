@@ -34,15 +34,40 @@
     <!-- Banner de presentacion de la pagina -->
     <section class="hero-interior">
         <div class="contenedor">
+            <span class="etiqueta-hero">Estimación Transparente</span>
             <h1>Cotizador y Contacto</h1>
             <p>Calcula una estimación aproximada para tu proyecto y envíanos tus datos para coordinar una propuesta técnica.</p>
         </div>
     </section>
 
-    <!-- Contenido principal: Formulario estructurado al estilo de clase DAW -->
-    <main class="contenedor seccion-contacto">
-        
-        <form class="formulario" id="formulario-contacto">
+    <!-- Contenido principal en layout editorial de 2 columnas -->
+    <main class="seccion-contacto">
+        <div class="contenedor contacto-layout">
+
+            <aside class="contacto-info">
+                <h2>¿Cómo funciona tu solicitud?</h2>
+                <p class="contacto-intro-texto">Obtén una referencia de inversión y plazo en tiempo real antes de enviarnos tus requerimientos.</p>
+
+                <div class="paso-contacto">
+                    <span class="servicio-numero">01</span>
+                    <h3>Configura tu alcance</h3>
+                    <p>Selecciona el servicio principal y el tamaño de tu organización para calcular el estimado base.</p>
+                </div>
+
+                <div class="paso-contacto">
+                    <span class="servicio-numero">02</span>
+                    <h3>Detalla tus necesidades</h3>
+                    <p>Completa tus datos de contacto y cuéntanos brevemente qué problema técnico buscas resolver.</p>
+                </div>
+
+                <div class="paso-contacto">
+                    <span class="servicio-numero">03</span>
+                    <h3>Propuesta técnica</h3>
+                    <p>Nuestro equipo revisará tu solicitud para agendar una evaluación técnica inicial sin costo.</p>
+                </div>
+            </aside>
+
+            <form class="formulario" id="formulario-contacto" novalidate>
 
             <!-- Bloque 1: Cotizador de Servicios -->
             <fieldset>
@@ -112,13 +137,8 @@
                 <input class="boton" type="submit" value="Enviar Solicitud">
             </div>
 
-            <!-- Aviso de exito tras enviar -->
-            <div id="mensaje-exito" class="mensaje-exito" style="display: none;">
-                ✔ ¡Gracias por contactarnos! Tu solicitud de cotización ha sido registrada correctamente.
-            </div>
-
         </form>
-
+        </div>
     </main>
 
     <!-- Pie de pagina -->
